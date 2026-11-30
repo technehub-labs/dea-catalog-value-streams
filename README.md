@@ -1,4 +1,5 @@
-# OpenDEA Value Stream Catalog (dea-catalog-value-streams)
+# Enterprise Value Stream Catalog 
+*(OpenDEA: dea-catalog-value-streams)*
 
 > A multi-sector/multi-industry collection of value-creating activities that deliver value to a consumer.
 
