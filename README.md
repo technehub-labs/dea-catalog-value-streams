@@ -10,7 +10,10 @@
 [![Streams](https://img.shields.io/badge/Streams-111-blue)](./CATALOG.yaml)
 [![Industries](https://img.shields.io/badge/Industries-15-green)](./classifications/industry-vocabulary.yaml)
 
-This is the canonical catalog of **Value Stream (`VS`) records** for the TechNeHub Labs DEA ecosystem: 111 admitted streams — 11 enterprise-generic and 100 industry-specific — each defined as an ordered chain of value stages with entry/exit criteria, linked under referential integrity to the business capabilities that enable them, the business processes that realize them, the metrics that measure them, and the streams they connect to.
+This is the canonical catalog of **Value Stream (`VS`) records** for the OpenDEA ecosystem: 
+-- 111 admitted streams 
+    -- 11 enterprise-generic; and 
+    -- 100 industry-specific — each defined as an ordered chain of value stages with entry/exit criteria, linked under referential integrity to the business capabilities that enable them, the business processes that realize them, the metrics that measure them, and the streams they connect to.
 
 ## The catalog on one page
 
