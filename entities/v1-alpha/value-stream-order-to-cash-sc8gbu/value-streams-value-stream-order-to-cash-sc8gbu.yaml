@@ -121,11 +121,21 @@ metrics:
 - name: Perfect order rate
   definition: Share of orders delivered complete, on time, with accurate documentation.
   applies_to_stage: Fulfill Order
-  metric_ref: dea:metric-perfect-order-rate
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-perfect-order-rate
+    lifecycle_status: admitted
+    role: information
 - name: Days sales outstanding
   definition: Average days from invoice to collected payment.
   applies_to_stage: Invoice and Settle
-  metric_ref: dea:metric-days-sales-outstanding
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-days-sales-outstanding
+    lifecycle_status: admitted
+    role: information
 applicability:
   industries:
   - cross-industry

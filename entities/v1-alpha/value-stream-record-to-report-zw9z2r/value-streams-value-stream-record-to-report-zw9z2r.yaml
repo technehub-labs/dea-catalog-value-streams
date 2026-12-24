@@ -116,11 +116,21 @@ metrics:
 - name: Close cycle time
   definition: Elapsed days from period end to attested close.
   applies_to_stage: Close Period
-  metric_ref: dea:metric-financial-close-cycle-time
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-financial-close-cycle-time
+    lifecycle_status: admitted
+    role: information
 - name: Restatement rate
   definition: Count of restatements per reporting year; zero is the target.
   applies_to_stage: Report
-  metric_ref: dea:metric-financial-restatement-count
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-financial-restatement-count
+    lifecycle_status: admitted
+    role: information
 applicability:
   industries:
   - cross-industry
