@@ -80,6 +80,12 @@ jobs:
           pip install pyyaml
           python3 scripts/check_referential_integrity.py
 
+      - name: CR-VS-09 served-party acceptance (exact ten-stream mapping; stage actors deferred)
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          pip install pyyaml
+          python3 scripts/check_cr_vs_09_served_parties.py
+
       - name: "Per-entity docs freshness (CR-VS-14) — READMEs + research must match the records"
         if: steps.check.outputs.skip != 'true'
         run: |
