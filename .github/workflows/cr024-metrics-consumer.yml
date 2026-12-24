@@ -1,0 +1,80 @@
+name: cr024-metrics-consumer
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  metrics-reference-qualification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Value Streams consumer
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Check out pinned central governance validator
+        uses: actions/checkout@v4
+        with:
+          repository: technehub-labs/dea-governance
+          ref: bffa47028a629f202412d2abff147713d98af344
+          path: governance
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validator dependencies
+        run: python -m pip install pyyaml jsonschema
+
+      - name: Validate ValueStream records and fixture
+        run: |
+          python - <<'PY'
+          import json, glob, sys
+          import jsonschema, yaml
+          schema = json.load(open("schemas/entity.schema.json", encoding="utf-8"))
+          jsonschema.Draft7Validator.check_schema(schema)
+          validator = jsonschema.Draft7Validator(schema)
+          failures = 0
+          files = sorted(glob.glob("entities/v1-alpha/*/value-streams-*.yaml"))
+          for path in files:
+              record = yaml.safe_load(open(path, encoding="utf-8"))
+              for error in validator.iter_errors(record):
+                  print(f"{path}: {list(error.absolute_path)} {error.message}")
+                  failures += 1
+          fixture = yaml.safe_load(open("schemas/fixtures/example-valid.yaml", encoding="utf-8"))
+          for error in validator.iter_errors(fixture):
+              print(f"fixture: {list(error.absolute_path)} {error.message}")
+              failures += 1
+          print(f"schema validation: {len(files)} records; {failures} errors")
+          sys.exit(1 if failures else 0)
+          PY
+
+      - name: Prepare exact historical and current Metrics snapshots
+        run: python governance/registers/prepare_catalog_snapshots.py --pins .cr024/consumer-pins.yaml
+
+      - name: Run central CR-024 validator
+        run: |
+          mkdir -p artifacts
+          python governance/registers/check_cross_catalog_refs.py             --portfolio governance/registers/catalog-portfolio.yaml             --pins .cr024/consumer-pins.yaml             --consumer-root .             --report artifacts/cr024-metrics.json
+
+      - name: Assert the complete Value Streams Metrics acceptance set
+        run: python scripts/check_cr024_metrics_report.py artifacts/cr024-metrics.json
+
+      - name: Validate local cross-catalog referential integrity
+        run: python scripts/check_referential_integrity.py
+
+      - name: Upload CR-024 qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cr024-value-stream-metrics-qualification
+          path: artifacts/cr024-metrics.json
+          if-no-files-found: warn

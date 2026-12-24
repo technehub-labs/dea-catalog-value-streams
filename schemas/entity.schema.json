@@ -345,10 +345,39 @@
             "maxLength": 200,
             "description": "Name of the value stage the metric measures; omit for stream-level metrics. Must match a value_stages[].name when present."
           },
-          "metric_ref": {
-            "type": "string",
-            "pattern": "^(metrics:[a-z0-9-]+(-[abcdefghjkmnpqrstuvwxyz23456789]{6})?|dea:metric-[a-z0-9-]+)$",
-            "description": "Catalogued PerformanceMetric id (dea-catalog-metrics) when one exists. Admits the org-wide metrics: namespace form and the sibling catalog's legacy dea:metric-* id form (CR-VS-08 §2.1); legacy refs are rewritten if the metrics catalog migrates to the org-wide id system."
+          "catalog_ref": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "catalog",
+              "pinned_version",
+              "entity_id",
+              "lifecycle_status",
+              "role"
+            ],
+            "properties": {
+              "catalog": {
+                "type": "string",
+                "const": "urn:opendea:catalog:metrics"
+              },
+              "pinned_version": {
+                "type": "string",
+                "const": "snapshot-2026-12-23"
+              },
+              "entity_id": {
+                "type": "string",
+                "pattern": "^dea:metric-[a-z0-9-]+$"
+              },
+              "lifecycle_status": {
+                "type": "string",
+                "const": "admitted"
+              },
+              "role": {
+                "type": "string",
+                "const": "information"
+              }
+            },
+            "description": "Owner-approved, one-way CR-024 reference to an admitted PerformanceMetric at the immutable metrics snapshot. The entity_id preserves the existing legacy identifier."
           }
         }
       }

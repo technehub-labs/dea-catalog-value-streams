@@ -5,6 +5,16 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### CR-VS-15 — CR-024 Performance Metrics consumer adoption
+
+- Replace all 14 legacy `metrics[].metric_ref` strings with five-field `catalog_ref` blocks; preserve all 14 `dea:metric-*` entity identifiers.
+- Pin historical and current Performance Metrics views to the owner-approved `snapshot-2026-12-23` revision `998808e4f2e614a28c907c88c383abc40e226476`.
+- Require lifecycle `admitted` and role `information`; candidate metrics remain ineligible.
+- Extend the local referential-integrity checker to resolve the embedded target identifier while retaining legacy parsing for migration diagnostics.
+- Add a CI qualification job using the central CR-024 validator and exact snapshot preparation; assert the complete 14-reference set, zero findings, and immutable revision.
+- No metric identities, metric definitions, ValueStream identities, reverse references, or generated CATALOG projection are changed.
+
+
 ### CR-VS-14 extension — mermaid stage-flow fixes and enhancements
 
 - Bug: the exit terminal emitted `(((...)))` — three opening parens, two

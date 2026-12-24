@@ -1,0 +1,25 @@
+catalogs:
+  urn:opendea:catalog:metrics:
+    repository: technehub-labs/dea-catalog-metrics
+    declaration:
+      path: CATALOG.yaml
+      entities_path: catalog.entities
+      id_field: id
+      lifecycle_field: lifecycle_status
+      admission_field: null
+    referenceable_lifecycle_values: [admitted]
+    pinned:
+      version: snapshot-2026-12-23
+      commit: 998808e4f2e614a28c907c88c383abc40e226476
+      path: snapshots/metrics-pinned
+    current:
+      version: snapshot-2026-12-23
+      commit: 998808e4f2e614a28c907c88c383abc40e226476
+      path: snapshots/metrics-current
+
+source_scan:
+  extensions: [".yaml", ".yml"]
+  exclude_paths: []
+  exclude_globs:
+    - ".cr024/**"
+    - "governance/**"
