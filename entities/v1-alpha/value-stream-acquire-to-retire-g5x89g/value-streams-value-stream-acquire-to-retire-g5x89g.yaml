@@ -114,7 +114,12 @@ metrics:
 - name: Asset utilization rate
   definition: Productive use as a share of available asset capacity.
   applies_to_stage: Operate and Maintain
-  metric_ref: dea:metric-asset-utilization-rate
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-asset-utilization-rate
+    lifecycle_status: admitted
+    role: information
 - name: Time to retire
   definition: Elapsed time from retirement decision to obligation closure.
   applies_to_stage: Retire Asset

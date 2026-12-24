@@ -154,16 +154,17 @@ def entry_files() -> list[Path]:
 
 
 def refs_in(record: dict) -> list[tuple[str, str]]:
-    """Extract (json-pointer-ish location, reference) pairs from a record."""
+    """Extract local and cross-catalog references from a record."""
     out: list[tuple[str, str]] = []
 
     def walk(node, path):
         if isinstance(node, dict):
             for k, v in node.items():
-                if k in ("capability_refs", "process_refs", "actor_refs", "metric_ref") or k in (
-                    "customer_ref",
-                    "source_id",
-                    "target_id",
+                if k == "catalog_ref" and isinstance(v, dict):
+                    if v.get("catalog") == "urn:opendea:catalog:metrics" and isinstance(v.get("entity_id"), str):
+                        out.append((f"{path}/catalog_ref/entity_id", v["entity_id"]))
+                elif k in ("capability_refs", "process_refs", "actor_refs", "metric_ref") or k in (
+                    "customer_ref", "source_id", "target_id",
                 ):
                     if isinstance(v, str):
                         out.append((f"{path}/{k}", v))
@@ -178,7 +179,6 @@ def refs_in(record: dict) -> list[tuple[str, str]]:
 
     walk(record, "")
     return out
-
 
 SLUG_RE = re.compile(r"^value-stream-[a-z0-9-]+$")
 

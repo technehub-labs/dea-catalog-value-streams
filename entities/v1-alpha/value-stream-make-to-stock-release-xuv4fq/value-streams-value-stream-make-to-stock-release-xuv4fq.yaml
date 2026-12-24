@@ -70,7 +70,12 @@ upstream_refs:
 metrics:
 - name: First pass yield
   definition: Share of output passing quality first time.
-  metric_ref: dea:metric-first-pass-yield
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-first-pass-yield
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Release to Stock
 evidence:
   sources:

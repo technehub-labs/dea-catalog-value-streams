@@ -110,11 +110,21 @@ metrics:
 - name: Procure-to-pay cycle time
   definition: Elapsed time from requisition approval to supplier payment.
   applies_to_stage: Settle Supplier
-  metric_ref: dea:metric-invoice-processing-cycle-time
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-invoice-processing-cycle-time
+    lifecycle_status: admitted
+    role: information
 - name: First-time match rate
   definition: Share of supplier invoices matched to PO and receipt without exception.
   applies_to_stage: Settle Supplier
-  metric_ref: dea:metric-first-time-match-rate
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-first-time-match-rate
+    lifecycle_status: admitted
+    role: information
 applicability:
   industries:
   - cross-industry

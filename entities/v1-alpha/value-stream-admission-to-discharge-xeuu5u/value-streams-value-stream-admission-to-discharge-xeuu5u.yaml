@@ -85,11 +85,21 @@ downstream_refs:
 metrics:
 - name: Average length of stay
   definition: Mean inpatient days per episode.
-  metric_ref: dea:metric-average-length-of-stay
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-average-length-of-stay
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Discharge
 - name: Readmission rate within 30 days
   definition: Share of discharges readmitted within 30 days.
-  metric_ref: dea:metric-readmission-rate-within-30-days
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-readmission-rate-within-30-days
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Discharge
 evidence:
   sources:

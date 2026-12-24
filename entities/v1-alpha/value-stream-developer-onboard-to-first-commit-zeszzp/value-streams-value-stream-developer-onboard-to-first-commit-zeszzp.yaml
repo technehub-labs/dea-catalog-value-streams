@@ -68,7 +68,12 @@ upstream_refs:
 metrics:
 - name: Onboarding time to value
   definition: Elapsed time from joining to first merged contribution.
-  metric_ref: dea:metric-onboarding-time-to-value
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-onboarding-time-to-value
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Merge First Contribution
 evidence:
   sources:

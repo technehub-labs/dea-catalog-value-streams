@@ -110,7 +110,12 @@ metrics:
 - name: First-contact resolution rate
   definition: Share of issues resolved without handoff or repeat contact.
   applies_to_stage: Diagnose
-  metric_ref: dea:metric-first-contact-resolution
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-first-contact-resolution
+    lifecycle_status: admitted
+    role: information
 applicability:
   industries:
   - cross-industry

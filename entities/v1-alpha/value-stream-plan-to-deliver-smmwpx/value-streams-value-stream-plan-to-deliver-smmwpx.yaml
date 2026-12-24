@@ -113,7 +113,12 @@ metrics:
 - name: Plan adherence
   definition: Share of deliveries made per plan (volume and date).
   applies_to_stage: Deliver
-  metric_ref: dea:metric-on-time-delivery-rate
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-on-time-delivery-rate
+    lifecycle_status: admitted
+    role: information
 - name: Production schedule attainment
   definition: Share of scheduled production completed in period.
   applies_to_stage: Produce

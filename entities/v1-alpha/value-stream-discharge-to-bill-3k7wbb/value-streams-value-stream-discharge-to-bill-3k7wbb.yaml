@@ -84,7 +84,12 @@ downstream_refs:
 metrics:
 - name: Clinical documentation completion time
   definition: Elapsed time from discharge to complete documentation.
-  metric_ref: dea:metric-clinical-documentation-completion-time
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-clinical-documentation-completion-time
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Code and Document
 evidence:
   sources:

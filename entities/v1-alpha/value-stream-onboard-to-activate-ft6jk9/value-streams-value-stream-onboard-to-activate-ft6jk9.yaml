@@ -84,11 +84,21 @@ downstream_refs:
 metrics:
 - name: Know-your-customer onboarding time
   definition: Elapsed time from application to activation.
-  metric_ref: dea:metric-know-your-customer-onboarding-time
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-know-your-customer-onboarding-time
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Activate
 - name: Onboarding completion rate
   definition: Share of started onboardings completed.
-  metric_ref: dea:metric-onboarding-completion-rate
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-onboarding-completion-rate
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Activate
 evidence:
   sources:

@@ -86,7 +86,12 @@ downstream_refs:
 metrics:
 - name: Provisioning cycle time
   definition: Elapsed time from order to activation.
-  metric_ref: dea:metric-provisioning-cycle-time-telecom
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-provisioning-cycle-time-telecom
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Activate
 evidence:
   sources:

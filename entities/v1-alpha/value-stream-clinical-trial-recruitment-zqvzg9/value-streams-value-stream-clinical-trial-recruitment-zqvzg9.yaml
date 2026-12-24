@@ -84,7 +84,12 @@ upstream_refs:
 metrics:
 - name: Clinical trial enrollment cycle time
   definition: Elapsed days from site activation to enrollment target.
-  metric_ref: dea:metric-clinical-trial-enrollment-cycle-time
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-clinical-trial-enrollment-cycle-time
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Enroll
 evidence:
   sources:

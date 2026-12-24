@@ -106,11 +106,21 @@ metrics:
 - name: Time to hire
   definition: Elapsed days from requisition approval to hire acceptance.
   applies_to_stage: Hire
-  metric_ref: dea:metric-time-to-hire
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-time-to-hire
+    lifecycle_status: admitted
+    role: information
 - name: Voluntary turnover rate
   definition: Share of workforce separating voluntarily in period.
   applies_to_stage: Separate
-  metric_ref: dea:metric-voluntary-turnover-rate
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-voluntary-turnover-rate
+    lifecycle_status: admitted
+    role: information
 applicability:
   industries:
   - cross-industry

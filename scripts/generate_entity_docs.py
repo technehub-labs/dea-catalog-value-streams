@@ -277,7 +277,8 @@ def render(rec: dict, register: dict) -> str:
     if rec.get("metrics"):
         for m in rec["metrics"]:
             scope = f" (stage: {m['applies_to_stage']})" if m.get("applies_to_stage") else " (stream-level)"
-            ref = f" → [`{m['metric_ref']}`]({MET_REPO})" if m.get("metric_ref") else ""
+            metric_ref = m.get("metric_ref") or (m.get("catalog_ref") or {}).get("entity_id")
+            ref = f" → [`{metric_ref}`]({MET_REPO})" if metric_ref else ""
             L.append(f"- **{m['name']}**{scope} — {m['definition']}{ref}")
         L.append("")
     # evidence
