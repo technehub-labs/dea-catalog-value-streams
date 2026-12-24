@@ -51,6 +51,7 @@ ID_SET_SNAPSHOTS = {
     "capabilities": REPO / "tools" / "id-sets" / "business-capabilities-ids.txt",
     "processes": REPO / "tools" / "id-sets" / "business-processes-ids.txt",
     "metrics": REPO / "tools" / "id-sets" / "metrics-ids.txt",
+    "actors": REPO / "tools" / "id-sets" / "actors-ids.txt",
 }
 
 

@@ -5,6 +5,14 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### CR-VS-09 — served-party reference backfill (served-party tranche)
+
+- Populate `customer_ref` on the ten generic streams identified by Actors issue #9 using six admitted, active Actor archetypes; preserve ValueStream IDs and directories and bump records from 1.3.0 to 1.4.0.
+- Vendor the complete nine-ID canonical Actors snapshot at source commit `ac474595ff12eb742ff00e89ea7b6867e2c97677`; activate it as the offline fallback for the `actors:` namespace in referential-integrity validation.
+- Extend the entity documentation generator to render the served-party reference and update the ten affected READMEs.
+- Keep per-stage `actor_refs` empty: served-party identity does not establish stage-operating responsibility. No mapping is inferred for the other 101 ValueStream records.
+
+
 ### CR-VS-15 — CR-024 Performance Metrics consumer adoption
 
 - Replace all 41 legacy `metrics[].metric_ref` strings with five-field `catalog_ref` blocks; preserve all 41 `dea:metric-*` entity identifiers.

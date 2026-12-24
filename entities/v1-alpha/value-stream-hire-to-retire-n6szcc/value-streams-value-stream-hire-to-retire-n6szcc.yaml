@@ -3,10 +3,11 @@ type: ValueStream
 name: Hire to Retire
 definition: The end-to-end stream across the employment lifecycle from workforce requisition through hiring,
   development, and separation.
-version: 1.3.0
+version: 1.4.0
 metamodel_pin: 1.0.0
 lifecycle_status: active
 outcome: A staffed, productive workforce with settled employment obligations.
+customer_ref: actors:actor-employee-mxc2nv
 entry_criterion: A workforce need is identified and a requisition is raised.
 exit_criterion: The employment relationship ends and obligations are settled.
 aggregated_capability_refs:
@@ -37,6 +38,9 @@ provenance:
   - stage: active
     date: '2026-10-28'
     actor: Emmanuel A. Otchere, CR-VS-11 applicability backfill (cross-industry, generic)
+  - stage: active
+    date: '2026-12-24'
+    actor: Emmanuel A. Otchere, CR-VS-09 served-party backfill
 value_stream_category: support
 scope:
   includes:

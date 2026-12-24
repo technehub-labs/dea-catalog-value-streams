@@ -3,7 +3,7 @@ documentation_generated_from: value-streams-value-stream-procure-to-pay-utma5c.y
 id: value-streams:value-stream-procure-to-pay-utma5c
 name: Procure to Pay
 type: ValueStream
-version: 1.3.0
+version: 1.4.0
 lifecycle_status: active
 value_stream_category: operational
 industries:
@@ -46,6 +46,8 @@ evidence_sources:
 > The end-to-end stream from identification of an external supply need through sourcing, ordering, receipt, and supplier payment.
 
 **Outcome:** The internal need is met and the supplier obligation is settled.
+
+**Served party:** [`actors:actor-supplier-w3p9p8`](https://github.com/technehub-labs/dea-catalog-actors)
 
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-procure-to-pay-utma5c.yaml`](./value-streams-value-stream-procure-to-pay-utma5c.yaml). The front matter above is YAML-extractable metadata.
 
@@ -202,6 +204,7 @@ See [research/evidence.md](./research/evidence.md) for the source-backed notes.
 | active | 2026-10-27 | Emmanuel A. Otchere, CR-VS-07 enrichment (value stages, process links, scope, metrics) |
 | active | 2026-10-28 | Emmanuel A. Otchere, CR-VS-08 metric backfill (metric_ref links to dea-catalog-metrics) |
 | active | 2026-10-28 | Emmanuel A. Otchere, CR-VS-11 applicability backfill (cross-industry, generic) |
+| active | 2026-12-24 | Emmanuel A. Otchere, CR-VS-09 served-party backfill |
 
 ---
 

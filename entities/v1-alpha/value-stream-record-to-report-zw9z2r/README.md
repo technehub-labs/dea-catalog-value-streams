@@ -3,7 +3,7 @@ documentation_generated_from: value-streams-value-stream-record-to-report-zw9z2r
 id: value-streams:value-stream-record-to-report-zw9z2r
 name: Record to Report
 type: ValueStream
-version: 1.3.0
+version: 1.4.0
 lifecycle_status: active
 value_stream_category: governance
 industries:
@@ -49,6 +49,8 @@ evidence_sources:
 > The end-to-end stream from recording of transactions through period close and attested financial reporting.
 
 **Outcome:** Attested financial visibility for stakeholders.
+
+**Served party:** [`actors:actor-governance-stakeholder-yxf6cd`](https://github.com/technehub-labs/dea-catalog-actors)
 
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-record-to-report-zw9z2r.yaml`](./value-streams-value-stream-record-to-report-zw9z2r.yaml). The front matter above is YAML-extractable metadata.
 
@@ -209,6 +211,7 @@ See [research/evidence.md](./research/evidence.md) for the source-backed notes.
 | active | 2026-10-27 | Emmanuel A. Otchere, CR-VS-07 enrichment (value stages, process links, scope, metrics) |
 | active | 2026-10-28 | Emmanuel A. Otchere, CR-VS-08 metric backfill (metric_ref links to dea-catalog-metrics) |
 | active | 2026-10-28 | Emmanuel A. Otchere, CR-VS-11 applicability backfill (cross-industry, generic) |
+| active | 2026-12-24 | Emmanuel A. Otchere, CR-VS-09 served-party backfill |
 
 ---
 

@@ -3,7 +3,7 @@ documentation_generated_from: value-streams-value-stream-acquire-to-retire-g5x89
 id: value-streams:value-stream-acquire-to-retire-g5x89g
 name: Acquire to Retire
 type: ValueStream
-version: 1.3.0
+version: 1.4.0
 lifecycle_status: active
 value_stream_category: support
 industries:
@@ -47,6 +47,8 @@ evidence_sources:
 > The end-to-end asset-lifecycle stream from identification of an internal asset need through acquisition, use, and disposal.
 
 **Outcome:** Assets productively used across their lifecycle and cleanly retired.
+
+**Served party:** [`actors:actor-internal-asset-custodian-z7xx8v`](https://github.com/technehub-labs/dea-catalog-actors)
 
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-acquire-to-retire-g5x89g.yaml`](./value-streams-value-stream-acquire-to-retire-g5x89g.yaml). The front matter above is YAML-extractable metadata.
 
@@ -205,6 +207,7 @@ See [research/evidence.md](./research/evidence.md) for the source-backed notes.
 | active | 2026-10-27 | Emmanuel A. Otchere, CR-VS-07 enrichment (value stages, process links, scope, metrics) |
 | active | 2026-10-28 | Emmanuel A. Otchere, CR-VS-08 metric backfill (metric_ref links to dea-catalog-metrics) |
 | active | 2026-10-28 | Emmanuel A. Otchere, CR-VS-11 applicability backfill (cross-industry, generic) |
+| active | 2026-12-24 | Emmanuel A. Otchere, CR-VS-09 served-party backfill |
 
 ---
 

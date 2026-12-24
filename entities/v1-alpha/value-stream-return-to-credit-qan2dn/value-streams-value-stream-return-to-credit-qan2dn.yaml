@@ -3,10 +3,11 @@ type: ValueStream
 name: Return to Credit
 definition: The end-to-end stream from initiation of a customer return through reverse logistics and settlement
   by refund, credit, or replacement.
-version: 1.3.0
+version: 1.4.0
 metamodel_pin: 1.0.0
 lifecycle_status: active
 outcome: A fairly settled return with the customer relationship preserved.
+customer_ref: actors:actor-customer-dsay5c
 entry_criterion: A customer initiates a return of goods or services.
 exit_criterion: The return is settled (refund, credit, or replacement confirmed to the customer).
 aggregated_capability_refs:
@@ -38,6 +39,9 @@ provenance:
   - stage: active
     date: '2026-10-28'
     actor: Emmanuel A. Otchere, CR-VS-11 applicability backfill (cross-industry, generic)
+  - stage: active
+    date: '2026-12-24'
+    actor: Emmanuel A. Otchere, CR-VS-09 served-party backfill
 value_stream_category: operational
 scope:
   includes:

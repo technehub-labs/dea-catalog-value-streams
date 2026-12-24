@@ -3,7 +3,7 @@ documentation_generated_from: value-streams-value-stream-issue-to-resolve-crmbay
 id: value-streams:value-stream-issue-to-resolve-crmbay
 name: Issue to Resolve
 type: ValueStream
-version: 1.3.0
+version: 1.4.0
 lifecycle_status: active
 value_stream_category: operational
 industries:
@@ -44,6 +44,8 @@ evidence_sources:
 > The end-to-end stream from a raised customer issue through diagnosis, corrective action, and confirmed resolution.
 
 **Outcome:** The customer's issue is resolved and trust is restored.
+
+**Served party:** [`actors:actor-customer-dsay5c`](https://github.com/technehub-labs/dea-catalog-actors)
 
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-issue-to-resolve-crmbay.yaml`](./value-streams-value-stream-issue-to-resolve-crmbay.yaml). The front matter above is YAML-extractable metadata.
 
@@ -199,6 +201,7 @@ See [research/evidence.md](./research/evidence.md) for the source-backed notes.
 | active | 2026-10-27 | Emmanuel A. Otchere, CR-VS-07 enrichment (value stages, process links, scope, metrics) |
 | active | 2026-10-28 | Emmanuel A. Otchere, CR-VS-08 metric backfill (metric_ref links to dea-catalog-metrics) |
 | active | 2026-10-28 | Emmanuel A. Otchere, CR-VS-11 applicability backfill (cross-industry, generic) |
+| active | 2026-12-24 | Emmanuel A. Otchere, CR-VS-09 served-party backfill |
 
 ---
 
