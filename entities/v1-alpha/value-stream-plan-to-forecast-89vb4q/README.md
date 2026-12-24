@@ -3,7 +3,7 @@ documentation_generated_from: value-streams-value-stream-plan-to-forecast-89vb4q
 id: value-streams:value-stream-plan-to-forecast-89vb4q
 name: Plan to Forecast
 type: ValueStream
-version: 1.3.0
+version: 1.4.0
 lifecycle_status: active
 value_stream_category: governance
 industries:
@@ -211,6 +211,7 @@ See [research/evidence.md](./research/evidence.md) for the source-backed notes.
 | active | 2026-10-27 | Emmanuel A. Otchere, CR-VS-07 enrichment (value stages, process links, scope, metrics) |
 | active | 2026-10-28 | Emmanuel A. Otchere, CR-VS-08 metric backfill (metric_ref links to dea-catalog-metrics) |
 | active | 2026-10-28 | Emmanuel A. Otchere, CR-VS-11 applicability backfill (cross-industry, generic) |
+| active | 2026-12-24 | Emmanuel A. Otchere, CR-VS-09 served-party backfill |
 
 ---
 
