@@ -47,6 +47,8 @@ evidence_sources:
 
 **Outcome:** The internal need is met and the supplier obligation is settled.
 
+**Served party:** [`actors:actor-supplier-w3p9p8`](https://github.com/technehub-labs/dea-catalog-actors)
+
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-procure-to-pay-utma5c.yaml`](./value-streams-value-stream-procure-to-pay-utma5c.yaml). The front matter above is YAML-extractable metadata.
 
 ## Stage flow
