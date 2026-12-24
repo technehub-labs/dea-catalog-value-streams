@@ -46,6 +46,8 @@ evidence_sources:
 
 **Outcome:** A continuous, explicitly settled customer relationship.
 
+**Served party:** [`actors:actor-customer-dsay5c`](https://github.com/technehub-labs/dea-catalog-actors)
+
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-contract-to-renewal-5x3r4x.yaml`](./value-streams-value-stream-contract-to-renewal-5x3r4x.yaml). The front matter above is YAML-extractable metadata.
 
 ## Stage flow
