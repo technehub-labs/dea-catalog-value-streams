@@ -50,6 +50,8 @@ evidence_sources:
 
 **Outcome:** Attested financial visibility for stakeholders.
 
+**Served party:** [`actors:actor-governance-stakeholder-yxf6cd`](https://github.com/technehub-labs/dea-catalog-actors)
+
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-record-to-report-zw9z2r.yaml`](./value-streams-value-stream-record-to-report-zw9z2r.yaml). The front matter above is YAML-extractable metadata.
 
 ## Stage flow
