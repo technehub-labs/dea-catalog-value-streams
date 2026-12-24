@@ -20,7 +20,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-acquire-to-retire-g5x89g
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-acquire-to-retire-g5x89g/value-streams-value-stream-acquire-to-retire-g5x89g.yaml
     research_count: 2
@@ -42,7 +42,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-admission-to-discharge-xeuu5u
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-admission-to-discharge-xeuu5u/value-streams-value-stream-admission-to-discharge-xeuu5u.yaml
     research_count: 2
@@ -108,7 +108,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-application-to-book-4yz2pa
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-application-to-book-4yz2pa/value-streams-value-stream-application-to-book-4yz2pa.yaml
     research_count: 2
@@ -207,7 +207,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-checkout-to-fulfillment-ngbewj
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-checkout-to-fulfillment-ngbewj/value-streams-value-stream-checkout-to-fulfillment-ngbewj.yaml
     research_count: 2
@@ -218,7 +218,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-churn-risk-to-save-pdce5j
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-churn-risk-to-save-pdce5j/value-streams-value-stream-churn-risk-to-save-pdce5j.yaml
     research_count: 2
@@ -229,7 +229,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-clinical-trial-recruitment-zqvzg9
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-clinical-trial-recruitment-zqvzg9/value-streams-value-stream-clinical-trial-recruitment-zqvzg9.yaml
     research_count: 2
@@ -251,7 +251,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-commit-to-deploy-65cr4z
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-commit-to-deploy-65cr4z/value-streams-value-stream-commit-to-deploy-65cr4z.yaml
     research_count: 2
@@ -273,7 +273,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-contract-to-renewal-5x3r4x
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-contract-to-renewal-5x3r4x/value-streams-value-stream-contract-to-renewal-5x3r4x.yaml
     research_count: 2
@@ -306,7 +306,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-customs-clearance-to-release-cfgc3b
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-customs-clearance-to-release-cfgc3b/value-streams-value-stream-customs-clearance-to-release-cfgc3b.yaml
     research_count: 2
@@ -361,7 +361,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-developer-onboard-to-first-commit-zeszzp
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-developer-onboard-to-first-commit-zeszzp/value-streams-value-stream-developer-onboard-to-first-commit-zeszzp.yaml
     research_count: 2
@@ -372,7 +372,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-discharge-to-bill-3k7wbb
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-discharge-to-bill-3k7wbb/value-streams-value-stream-discharge-to-bill-3k7wbb.yaml
     research_count: 2
@@ -537,7 +537,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-guest-feedback-to-standard-hypdnq
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-guest-feedback-to-standard-hypdnq/value-streams-value-stream-guest-feedback-to-standard-hypdnq.yaml
     research_count: 2
@@ -548,7 +548,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-hire-to-retire-n6szcc
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-hire-to-retire-n6szcc/value-streams-value-stream-hire-to-retire-n6szcc.yaml
     research_count: 2
@@ -570,7 +570,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-incident-to-restore-7u3yyz
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-incident-to-restore-7u3yyz/value-streams-value-stream-incident-to-restore-7u3yyz.yaml
     research_count: 2
@@ -625,7 +625,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-issue-to-resolve-crmbay
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-issue-to-resolve-crmbay/value-streams-value-stream-issue-to-resolve-crmbay.yaml
     research_count: 2
@@ -669,7 +669,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-loss-to-claim-settlement-bkjege
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-loss-to-claim-settlement-bkjege/value-streams-value-stream-loss-to-claim-settlement-bkjege.yaml
     research_count: 2
@@ -691,7 +691,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-make-to-stock-release-xuv4fq
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-make-to-stock-release-xuv4fq/value-streams-value-stream-make-to-stock-release-xuv4fq.yaml
     research_count: 2
@@ -768,7 +768,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-onboard-to-activate-ft6jk9
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-onboard-to-activate-ft6jk9/value-streams-value-stream-onboard-to-activate-ft6jk9.yaml
     research_count: 2
@@ -779,7 +779,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-order-to-activation-uxqth5
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-order-to-activation-uxqth5/value-streams-value-stream-order-to-activation-uxqth5.yaml
     research_count: 2
@@ -790,7 +790,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-order-to-cash-sc8gbu
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-order-to-cash-sc8gbu/value-streams-value-stream-order-to-cash-sc8gbu.yaml
     research_count: 2
@@ -812,7 +812,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-outage-to-restore-ff6xme
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-outage-to-restore-ff6xme/value-streams-value-stream-outage-to-restore-ff6xme.yaml
     research_count: 2
@@ -823,7 +823,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-patient-access-to-admission-szj9jm
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-patient-access-to-admission-szj9jm/value-streams-value-stream-patient-access-to-admission-szj9jm.yaml
     research_count: 2
@@ -834,7 +834,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-plan-to-deliver-smmwpx
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-plan-to-deliver-smmwpx/value-streams-value-stream-plan-to-deliver-smmwpx.yaml
     research_count: 2
@@ -845,7 +845,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-plan-to-forecast-89vb4q
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-plan-to-forecast-89vb4q/value-streams-value-stream-plan-to-forecast-89vb4q.yaml
     research_count: 2
@@ -889,7 +889,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-procure-to-pay-utma5c
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-procure-to-pay-utma5c/value-streams-value-stream-procure-to-pay-utma5c.yaml
     research_count: 2
@@ -922,7 +922,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-quote-to-bind-szgnjc
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-quote-to-bind-szgnjc/value-streams-value-stream-quote-to-bind-szgnjc.yaml
     research_count: 2
@@ -944,7 +944,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-record-to-report-zw9z2r
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-record-to-report-zw9z2r/value-streams-value-stream-record-to-report-zw9z2r.yaml
     research_count: 2
@@ -1021,7 +1021,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-return-to-credit-qan2dn
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-return-to-credit-qan2dn/value-streams-value-stream-return-to-credit-qan2dn.yaml
     research_count: 2
@@ -1065,7 +1065,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-ship-to-consignee-nrx42x
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-ship-to-consignee-nrx42x/value-streams-value-stream-ship-to-consignee-nrx42x.yaml
     research_count: 2
@@ -1120,7 +1120,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-supplier-reconciliation-y49qc3
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-supplier-reconciliation-y49qc3/value-streams-value-stream-supplier-reconciliation-y49qc3.yaml
     research_count: 2
@@ -1175,7 +1175,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-trouble-to-restore-gtrgd8
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-trouble-to-restore-gtrgd8/value-streams-value-stream-trouble-to-restore-gtrgd8.yaml
     research_count: 2
@@ -1197,7 +1197,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: value-streams:value-stream-usage-to-renewal-4hrrmg
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-24'
     lifecycle_status: active
     path: entities/v1-alpha/value-stream-usage-to-renewal-4hrrmg/value-streams-value-stream-usage-to-renewal-4hrrmg.yaml
     research_count: 2

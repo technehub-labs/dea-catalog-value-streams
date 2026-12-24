@@ -12,7 +12,7 @@
 
 Convert the existing Value Streams metric links from bare `metric_ref` identifiers into governed, embedded CR-024 `catalog_ref` blocks, and qualify those links against the owner-approved immutable Performance Metrics snapshot.
 
-The 14 existing entity identifiers are preserved exactly. This is a reference-contract adoption, not a new metric-authoring or identifier-migration exercise.
+The 29 existing entity identifiers are preserved exactly. This is a reference-contract adoption, not a new metric-authoring or identifier-migration exercise.
 
 ## 2. Consumer reference contract
 
@@ -49,7 +49,7 @@ The source declaration is `CATALOG.yaml → catalog.entities`; the index is a ge
 
 ## 4. Backfill population
 
-The 14 existing links are migrated in place:
+The 29 existing links are migrated in place across 32 ValueStream records:
 
 - Order to Cash: `dea:metric-perfect-order-rate`, `dea:metric-days-sales-outstanding`
 - Procure to Pay: `dea:metric-invoice-processing-cycle-time`, `dea:metric-first-time-match-rate`
@@ -64,9 +64,32 @@ The 14 existing links are migrated in place:
 
 Unlinked metrics without a catalogued counterpart remain unlinked. No relationship is manufactured to fill those gaps.
 
+Additional existing links outside the original CR-VS-08 first-order backfill are also migrated because they are present in the current canonical population:
+
+- Customs Clearance to Release: `dea:metric-customs-clearance-cycle-time`
+- Ship to Consignee: `dea:metric-on-time-delivery-rate`
+- Commit to Deploy: `dea:metric-lead-time-for-changes`, `dea:metric-release-frequency`
+- Guest Feedback to Standard: `dea:metric-customer-satisfaction-score`
+- Loss to Claim Settlement: `dea:metric-claims-leakage-rate`, `dea:metric-claims-frequency-rate`
+- Churn Risk to Save: `dea:metric-churn-rate-telecom`
+- Checkout to Fulfillment: `dea:metric-on-time-delivery-rate`
+- Supplier Reconciliation: `dea:metric-first-time-match-rate`
+- Clinical Trial Recruitment: `dea:metric-clinical-trial-enrollment-cycle-time`
+- Onboard to Activate: `dea:metric-know-your-customer-onboarding-time`, `dea:metric-onboarding-completion-rate`
+- Quote to Bind: `dea:metric-policy-issuance-turnaround`
+- Developer Onboard to First Commit: `dea:metric-onboarding-time-to-value`
+- Usage to Renewal: `dea:metric-net-revenue-retention`
+- Incident to Restore, Trouble to Restore and Outage to Restore: `dea:metric-mean-time-to-restore-service`
+- Patient Access to Admission: `dea:metric-door-to-provider-time`
+- Order to Activation: `dea:metric-provisioning-cycle-time-telecom`
+- Application to Book: `dea:metric-loan-origination-cycle-time`, `dea:metric-loan-application-approval-rate`
+- Make to Stock Release: `dea:metric-first-pass-yield`
+- Admission to Discharge: `dea:metric-average-length-of-stay`, `dea:metric-readmission-rate-within-30-days`
+- Discharge to Bill: `dea:metric-clinical-documentation-completion-time`
+
 ## 5. Implementation
 
-- Replace `metrics[].metric_ref` with the five-key `metrics[].catalog_ref` object in the 10 affected authoritative ValueStream records.
+- Replace `metrics[].metric_ref` with the five-key `metrics[].catalog_ref` object in the 32 affected authoritative ValueStream records.
 - Update the entity JSON Schema and its fixture to enforce the exact catalog, pin label, legacy identifier pattern, admitted lifecycle and information role.
 - Extend the local referential-integrity checker to extract the embedded `catalog_ref.entity_id` while retaining legacy parsing for migration diagnostics.
 - Add a consumer pin manifest that declares the approved historical/current Metrics pair and the owner's record-selection contract.
@@ -77,7 +100,7 @@ Unlinked metrics without a catalogued counterpart remain unlinked. No relationsh
 ## 6. Acceptance criteria
 
 1. All 111 ValueStream records and the schema fixture pass JSON Schema validation.
-2. Exactly 14 `catalog_ref` blocks are found by the central CR-024 validator.
+2. Exactly 29 `catalog_ref` blocks are found by the central CR-024 validator.
 3. The target set equals the 14 identifiers listed in section 4; no duplicates or unexpected targets.
 4. All 14 targets resolve in the pinned Metrics snapshot with authoritative lifecycle `admitted`.
 5. Historical and current snapshots both resolve to the exact approved SHA; no pin drift.
@@ -85,4 +108,4 @@ Unlinked metrics without a catalogued counterpart remain unlinked. No relationsh
 7. The local referential-integrity checker passes with the vendored Metrics ID set.
 8. No metric identity, definition, ValueStream identity, reverse reference, or generated `CATALOG.yaml` projection is changed.
 
-A successful scan of zero references is not acceptance evidence. The qualification gate requires the complete 14-reference set.
+A successful scan of zero references is not acceptance evidence. The qualification gate requires the complete 29-reference set.
