@@ -45,6 +45,8 @@ evidence_sources:
 
 **Outcome:** A launched offering delivering value to its intended market.
 
+**Served party:** [`actors:actor-market-segment-qzpgu2`](https://github.com/technehub-labs/dea-catalog-actors)
+
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-concept-to-launch-nhvatv.yaml`](./value-streams-value-stream-concept-to-launch-nhvatv.yaml). The front matter above is YAML-extractable metadata.
 
 ## Stage flow
