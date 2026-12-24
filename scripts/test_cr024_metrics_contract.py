@@ -51,6 +51,7 @@ def main() -> int:
     valid_record = yaml.safe_load((ROOT / "schemas/fixtures/example-valid.yaml").read_text(encoding="utf-8"))
     valid_record["metrics"] = [{"name": "Fixture metric", "definition": "Fixture",
                                 "catalog_ref": block("dea:metric-perfect-order-rate")}]
+    assert not list(validator.iter_errors(valid_record)), "valid five-key catalog_ref rejected"
 
     malformed = copy.deepcopy(valid_record)
     malformed["metrics"] = [{"name": "Fixture metric", "definition": "Fixture",
