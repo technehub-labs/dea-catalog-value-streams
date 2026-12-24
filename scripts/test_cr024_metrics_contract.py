@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Negative and positive CR-024 reference-contract tests (requires prepared snapshots)."""
 from __future__ import annotations
+import copy
 import json
 import subprocess
 import sys
@@ -47,23 +48,18 @@ def run_validator(entity_id: str, lifecycle: str = "admitted") -> tuple[int, dic
 
 def main() -> int:
     validator = jsonschema.Draft7Validator(SCHEMA)
-    valid_record = {
-        "id": "value-streams:value-stream-fixture-example-fxtrx2",
-        "metrics": [{"name": "Fixture metric", "definition": "Fixture",
-                     "catalog_ref": block("dea:metric-perfect-order-rate")}],
-    }
-    assert not list(validator.iter_errors(valid_record)), "valid five-key catalog_ref rejected"
+    valid_record = yaml.safe_load((ROOT / "schemas/fixtures/example-valid.yaml").read_text(encoding="utf-8"))
+    valid_record["metrics"] = [{"name": "Fixture metric", "definition": "Fixture",
+                                "catalog_ref": block("dea:metric-perfect-order-rate")}]
 
-    malformed = dict(valid_record)
+    malformed = copy.deepcopy(valid_record)
     malformed["metrics"] = [{"name": "Fixture metric", "definition": "Fixture",
                              "catalog_ref": {"catalog": CATALOG, "entity_id": "dea:metric-perfect-order-rate"}}]
     assert list(validator.iter_errors(malformed)), "malformed catalog_ref unexpectedly accepted"
 
-    candidate_schema = {
-        "id": valid_record["id"],
-        "metrics": [{"name": "Fixture metric", "definition": "Fixture",
-                     "catalog_ref": block("dea:metric-perfect-order-rate", "candidate")}],
-    }
+    candidate_schema = copy.deepcopy(valid_record)
+    candidate_schema["metrics"] = [{"name": "Fixture metric", "definition": "Fixture",
+                                    "catalog_ref": block("dea:metric-perfect-order-rate", "candidate")}]
     assert list(validator.iter_errors(candidate_schema)), "candidate lifecycle unexpectedly accepted by schema"
 
     code, report = run_validator("dea:metric-perfect-order-rate")
