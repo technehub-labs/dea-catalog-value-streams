@@ -50,6 +50,8 @@ evidence_sources:
 
 **Outcome:** A ratified plan guiding enterprise resource allocation.
 
+**Served party:** [`actors:actor-governance-stakeholder-yxf6cd`](https://github.com/technehub-labs/dea-catalog-actors)
+
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-plan-to-forecast-89vb4q.yaml`](./value-streams-value-stream-plan-to-forecast-89vb4q.yaml). The front matter above is YAML-extractable metadata.
 
 ## Stage flow
