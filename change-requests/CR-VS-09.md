@@ -2,7 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Merged (PR #25); served-party tranche executed and qualified |
+**Status**: Merged (PR #25); served-party tranche executed and qualified.
+
 | Target repository | `technehub-labs/dea-catalog-value-streams` |
 | Author | Emmanuel A. Otchere |
 | Original date | 2026-10-28 |
