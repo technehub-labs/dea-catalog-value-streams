@@ -46,6 +46,8 @@ evidence_sources:
 
 **Outcome:** A staffed, productive workforce with settled employment obligations.
 
+**Served party:** [`actors:actor-employee-mxc2nv`](https://github.com/technehub-labs/dea-catalog-actors)
+
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-hire-to-retire-n6szcc.yaml`](./value-streams-value-stream-hire-to-retire-n6szcc.yaml). The front matter above is YAML-extractable metadata.
 
 ## Stage flow
