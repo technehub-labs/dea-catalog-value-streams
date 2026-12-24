@@ -12,7 +12,7 @@
 
 Convert the existing Value Streams metric links from bare `metric_ref` identifiers into governed, embedded CR-024 `catalog_ref` blocks, and qualify those links against the owner-approved immutable Performance Metrics snapshot.
 
-The 29 existing entity identifiers are preserved exactly. This is a reference-contract adoption, not a new metric-authoring or identifier-migration exercise.
+The 41 existing entity identifiers are preserved exactly. This is a reference-contract adoption, not a new metric-authoring or identifier-migration exercise.
 
 ## 2. Consumer reference contract
 
@@ -49,7 +49,7 @@ The source declaration is `CATALOG.yaml → catalog.entities`; the index is a ge
 
 ## 4. Backfill population
 
-The 29 existing links are migrated in place across 32 ValueStream records:
+The 41 existing links are migrated in place across 32 ValueStream records:
 
 - Order to Cash: `dea:metric-perfect-order-rate`, `dea:metric-days-sales-outstanding`
 - Procure to Pay: `dea:metric-invoice-processing-cycle-time`, `dea:metric-first-time-match-rate`
@@ -100,7 +100,7 @@ Additional existing links outside the original CR-VS-08 first-order backfill are
 ## 6. Acceptance criteria
 
 1. All 111 ValueStream records and the schema fixture pass JSON Schema validation.
-2. Exactly 29 `catalog_ref` blocks are found by the central CR-024 validator.
+2. Exactly 41 `catalog_ref` blocks are found by the central CR-024 validator.
 3. The target set equals the 14 identifiers listed in section 4; no duplicates or unexpected targets.
 4. All 14 targets resolve in the pinned Metrics snapshot with authoritative lifecycle `admitted`.
 5. Historical and current snapshots both resolve to the exact approved SHA; no pin drift.
@@ -108,4 +108,4 @@ Additional existing links outside the original CR-VS-08 first-order backfill are
 7. The local referential-integrity checker passes with the vendored Metrics ID set.
 8. No metric identity, definition, ValueStream identity, reverse reference, or generated `CATALOG.yaml` projection is changed.
 
-A successful scan of zero references is not acceptance evidence. The qualification gate requires the complete 29-reference set.
+A successful scan of zero references is not acceptance evidence. The qualification gate requires the complete 41-reference set.

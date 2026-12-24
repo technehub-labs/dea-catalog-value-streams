@@ -7,11 +7,11 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### CR-VS-15 — CR-024 Performance Metrics consumer adoption
 
-- Replace all 29 legacy `metrics[].metric_ref` strings with five-field `catalog_ref` blocks; preserve all 29 `dea:metric-*` entity identifiers.
+- Replace all 41 legacy `metrics[].metric_ref` strings with five-field `catalog_ref` blocks; preserve all 41 `dea:metric-*` entity identifiers.
 - Pin historical and current Performance Metrics views to the owner-approved `snapshot-2026-12-23` revision `998808e4f2e614a28c907c88c383abc40e226476`.
 - Require lifecycle `admitted` and role `information`; candidate metrics remain ineligible.
 - Extend the local referential-integrity checker to resolve the embedded target identifier while retaining legacy parsing for migration diagnostics.
-- Add a CI qualification job using the central CR-024 validator and exact snapshot preparation; assert the complete 29-reference set, zero findings, and immutable revision.
+- Add a CI qualification job using the central CR-024 validator and exact snapshot preparation; assert the complete 41-reference set, zero findings, and immutable revision.
 - No metric identities, metric definitions, ValueStream identities, reverse references, or generated CATALOG projection are changed.
 
 
@@ -57,7 +57,7 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   glance table, industry table, and the full 7x7 ECF matrix from the
   records; fails on any mismatch.
 - Vendored authoritative ECF coordinate map
-  (`tools/id-sets/capability-ecf-coordinates.txt`, 29 entries from the
+  (`tools/id-sets/capability-ecf-coordinates.txt`, 41 entries from the
   sibling catalog's `ecf.primary`): corrects four coordinates the PR #17
   matrix had inferred from non-primary data — the authoritative matrix
   differs materially (enablement-operations/operate: 186 streams, not
@@ -120,7 +120,7 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Phase 5 — metric backfill executed (CR-VS-08)
 
 - `metrics[].metric_ref` populated in all 11 records per the verified
-  backfill map: 29 links to `dea-catalog-metrics` (legacy `dea:metric-*`
+  backfill map: 41 links to `dea-catalog-metrics` (legacy `dea:metric-*`
   id form), e.g. `dea:metric-perfect-order-rate`,
   `dea:metric-days-sales-outstanding`, `dea:metric-time-to-hire`,
   `dea:metric-financial-close-cycle-time`, `dea:metric-net-revenue-retention`.
