@@ -1,89 +1,62 @@
-# CR-VS-09 — Served-party and stage-actor backfill: `customer_ref` and `actor_refs` population
+# CR-VS-09 — Served-party references and stage-actor qualification
 
 | Field | Value |
 |---|---|
-| Status | Proposed (this document) — **dependency-gated, not executable yet** |
+| Status | Implementation PR pending qualification |
 | Target repository | `technehub-labs/dea-catalog-value-streams` |
 | Author | Emmanuel A. Otchere |
-| Date | 2026-10-28 |
-| Depends on | CR-VS-07 (merged, PR #9) — `customer_ref` and `actor_refs` slots exist; **and** `dea-catalog-actors` admitting the generic party records listed in §3 — requested in [dea-catalog-actors#9](https://github.com/technehub-labs/dea-catalog-actors/issues/9) |
-| Method | Catalog repository standard (CR-CATALOG-STRUCT-01); reference-resolution contract (CR-VS-03 §4/§7; CR-VS-07 §2) |
+| Original date | 2026-10-28 |
+| Execution tranche | 2026-12-24 |
+| Depends on | CR-VS-07 (merged, PR #9); `dea-catalog-actors` issue #9 (six generic party archetypes admitted) |
+| Method | CR-CATALOG-STRUCT-01; CR-VS-03 §4/§7; CR-VS-07; CR-VS-10 id-snapshot convention |
 
-## 1. Background and problem statement
+## 1. Scope and dependency resolution
 
-CR-VS-03 deliberately omitted `customer_ref`: "the actors catalog does not
-yet carry generic customer/supplier/employee records, and fabricating
-references would violate the reference-resolution contract." CR-VS-07 kept
-that contract — `customer_ref` remains unpopulated across all 11 records,
-and the per-stage `actor_refs` slots (schema-supported since CR-VS-07) are
-likewise empty. The served party is currently only expressible as free text.
+At execution, the Value Streams catalogue contains 111 canonical records. Actors issue #9 requested generic served-party archetypes for ten named generic streams. The Actors catalogue now admits all six required archetypes as canonical, active `Actor` records. The exact identifiers below were read from its `CATALOG.yaml` and entity records at source commit `ac474595ff12eb742ff00e89ea7b6867e2c97677`.
 
-Verified at drafting time: `dea-catalog-actors` has **no `entities/`
-content at all** (repository exists, no admitted records). This CR is
-therefore drafted as a ready-to-execute backfill, gated on that catalog's
-first admissions.
+This execution deliberately covers the ten issue #9 consumer streams only. It does not infer that the six archetypes are valid served parties for the other 101 records.
 
-## 2. What this CR does
+## 2. Served-party mapping
 
-When the gate opens (§3 records exist in `dea-catalog-actors`):
-
-1. **`customer_ref` backfill** — populate the stream-level served-party
-   reference in all 11 records.
-2. **`actor_refs` backfill** — populate the per-stage participating-actor
-   links in `value_stages[]` (schema slot already present).
-3. **Gate hardening** — extend `scripts/check_referential_integrity.py`:
-   the `actors:` namespace check activates as soon as any record populates
-   an `actors:` ref (the gate already handles this namespace; this CR adds
-   a vendored `tools/id-sets/actors-ids.txt` snapshot once the sibling
-   catalog lands its first records).
-4. **README regeneration** — per-entity READMEs re-render (they render
-   record content, so served-party and stage-actor rows appear
-   automatically); root README's record-anatomy section unchanged.
-
-Record versions bump 1.x.0 → next minor; ids/directories/filenames stay
-stable (rename-stability contract, PR #5).
-
-## 3. Dependency: required actor records
-
-The generic party records this backfill needs (naming per the evidence
-register's served-party observations, SRC-001/SRC-003):
-
-| Served party (streams) | Required actor record |
+| Value stream | Served-party Actor ID |
 |---|---|
-| Customer (Order to Cash, Issue to Resolve, Contract to Renewal, Return to Credit) | customer |
-| Supplier / trading partner (Procure to Pay) | supplier |
-| Employee / workforce (Hire to Retire) | employee |
-| Asset custodian / internal operator (Acquire to Retire) | internal-asset-custodian |
-| Market / consumer segment (Concept to Launch) | market-segment (or the closest record the actors catalog admits) |
-| Enterprise governance stakeholders (Plan to Forecast, Record to Report) | governance-stakeholder (or the closest admitted record) |
+| Order to Cash | `actors:actor-customer-dsay5c` |
+| Issue to Resolve | `actors:actor-customer-dsay5c` |
+| Contract to Renewal | `actors:actor-customer-dsay5c` |
+| Return to Credit | `actors:actor-customer-dsay5c` |
+| Procure to Pay | `actors:actor-supplier-w3p9p8` |
+| Hire to Retire | `actors:actor-employee-mxc2nv` |
+| Acquire to Retire | `actors:actor-internal-asset-custodian-z7xx8v` |
+| Concept to Launch | `actors:actor-market-segment-qzpgu2` |
+| Plan to Forecast | `actors:actor-governance-stakeholder-yxf6cd` |
+| Record to Report | `actors:actor-governance-stakeholder-yxf6cd` |
 
-Exact ids will be taken from `dea-catalog-actors` at execution time; the
-gate enforces resolution, so this CR cannot land with invented ids. If the
-actors catalog admits different granularity (e.g. a generic
-`external-party`), the mapping table above is revised at execution, not
-the streams' semantics.
+For each of the ten records, `customer_ref` now carries the exact admitted Actor ID. Record versions advance from `1.3.0` to `1.4.0`; content-addressed IDs, directories and filenames remain unchanged. No `actor_refs` have been populated.
 
-## 4. Stage-actor sketch (execution-time detail)
+## 3. Actors snapshot and referential-integrity gate
 
-Per-stage `actor_refs` should name the **operating** actor, not the served
-party (e.g. Order to Cash "Fulfill Order" → fulfillment operations actor;
-Hire to Retire "Develop and Administer" → HR-operations actor). The exact
-actor inventory is deferred to execution so it uses only admitted records;
-the schema imposes no minimum on `actor_refs`, so partial population is
-valid and the gate still checks whatever is present.
+The consumer repository vendors the complete nine-ID canonical Actor set from the Actors catalogue, not just the six IDs used by this tranche. The snapshot records its source commit and refresh date at `tools/id-sets/actors-ids.txt`. `scripts/check_referential_integrity.py` now loads this snapshot as the offline fallback for the already-supported `actors:` namespace. A sibling checkout or catalogue index continues to take precedence when available; an unavailable namespace remains fail-closed.
 
-## 5. Non-goals
+## 4. Documentation
 
-- No new value streams, merges, retirements.
-- No actors-catalog authorship (their admission pipeline owns generic
-  actor records; this CR only consumes).
-- No change to the metamodel relationship set (`dea:served-by`,
-  `dea:flows-to` semantics unchanged).
+The entity documentation generator now renders `customer_ref` as a Served party line linked to the Actors catalogue. The ten affected entity READMEs are updated in this change. Research notes and evidence-register entries are unchanged; no new evidence claims are introduced.
 
-## 6. Verification plan
+## 5. Stage-actor work explicitly deferred
 
-- `scripts/check_referential_integrity.py`: pass with `actors:` refs
-  resolving against the sibling clone (and snapshot offline).
-- Schema validation: all records + fixture pass.
-- Per-entity READMEs re-rendered; CATALOG.yaml regenerated; all three CI
-  workflows green.
+The `actor_refs` slot remains reserved for actors that perform or participate in a value stage, not the party served by the stream. The six admitted archetypes establish served-party references; they do not establish the operating actors for individual stages. Stage-actor population therefore remains deferred until appropriate operating Actor records are admitted and stage participation is evidenced. No served-party Actor is reused as an operating actor merely because it is available.
+
+## 6. Non-goals
+
+- No Actor authorship or mutation in `dea-catalog-actors`.
+- No changes to the ValueStream schema or metamodel relationship semantics.
+- No references are added to the other 101 ValueStream records.
+- No reverse references or catalogue back-links are introduced.
+- No changes to stage-level `actor_refs`.
+
+## 7. Qualification criteria
+
+- All 111 ValueStream records pass schema validation.
+- All ten `customer_ref` values resolve against the Actors ID set; no unexpected or duplicate mappings.
+- Referential-integrity checks pass with the vendored Actors snapshot in offline mode.
+- The ten entity READMEs match generator output.
+- `CATALOG.yaml` is regenerated; catalog conformance, allocation validation and all entry checks pass.
