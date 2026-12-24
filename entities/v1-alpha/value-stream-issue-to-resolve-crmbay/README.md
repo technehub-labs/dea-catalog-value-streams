@@ -45,6 +45,8 @@ evidence_sources:
 
 **Outcome:** The customer's issue is resolved and trust is restored.
 
+**Served party:** [`actors:actor-customer-dsay5c`](https://github.com/technehub-labs/dea-catalog-actors)
+
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-issue-to-resolve-crmbay.yaml`](./value-streams-value-stream-issue-to-resolve-crmbay.yaml). The front matter above is YAML-extractable metadata.
 
 ## Stage flow
