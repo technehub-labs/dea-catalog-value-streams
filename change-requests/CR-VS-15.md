@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed |
+| Status | Merged (PR #23); post-merge qualified on `main` |
 | Target repository | `technehub-labs/dea-catalog-value-streams` |
 | Author | Emmanuel A. Otchere |
 | Date | 2026-12-24 |
-| Depends on | CR-VS-08 (14 existing legacy metric references); central CR-024 Performance Metrics owner approval |
+| Depends on | CR-VS-08 (executed, PR #14; original 14-reference backfill); owner-approved CR-024 Performance Metrics snapshot |
 
 ## 1. Purpose
 
@@ -94,14 +94,14 @@ Additional existing links outside the original CR-VS-08 first-order backfill are
 - Extend the local referential-integrity checker to extract the embedded `catalog_ref.entity_id` while retaining legacy parsing for migration diagnostics.
 - Add a consumer pin manifest that declares the approved historical/current Metrics pair and the owner's record-selection contract.
 - Run the central CR-024 snapshot preparer and offline validator from the pinned governance revision in CI.
-- Assert that the report contains exactly the 14 expected target identifiers, all resolved against the approved pin, with zero findings and no revalidation requirement.
+- Assert that the report contains the complete 41-reference source-artifact/target-pair set, all resolved against the approved pin, with zero findings and no revalidation requirement.
 - Retain the existing local referential-integrity, full entity-schema and fixture checks. Add positive and negative contract tests for valid, malformed, candidate and unresolved references.
 
 ## 6. Acceptance criteria
 
 1. All 111 ValueStream records and the schema fixture pass JSON Schema validation.
 2. Exactly 41 `catalog_ref` blocks are found by the central CR-024 validator.
-3. The source-artifact/target-pair set equals the 41 links listed in section 4; no duplicate pairs or unexpected targets.
+3. The source-artifact/target-pair set equals the complete 41-reference acceptance set exercised by `scripts/check_cr024_metrics_report.py`; no duplicate pairs or unexpected targets.
 4. All 41 reference instances resolve in the pinned Metrics snapshot with authoritative lifecycle `admitted`.
 5. Historical and current snapshots both resolve to the exact approved SHA; no pin drift.
 6. The central report contains zero errors, warnings or findings.
@@ -109,3 +109,14 @@ Additional existing links outside the original CR-VS-08 first-order backfill are
 8. No metric identity, definition, ValueStream identity or reverse reference is changed. The generated `CATALOG.yaml` projection is refreshed only for the 32 affected `last_modified` dates and the open change-request count.
 
 A successful scan of zero references is not acceptance evidence. The qualification gate requires the complete 41-reference set.
+
+## 7. Post-merge execution and qualification
+
+PR #23 merged to `main` at `3a82f6c9c486163786aa62d160b08a3b492cb873` on 2026-12-24. The four workflows triggered by the merge commit all completed successfully:
+
+- `validate-allocation` run [51481086572](https://github.com/technehub-labs/dea-catalog-value-streams/actions/runs/51481086572): `allocation / validate` passed.
+- `validate-entries` run [51481086106](https://github.com/technehub-labs/dea-catalog-value-streams/actions/runs/51481086106): `validate` passed.
+- `catalog-conformance` run [51481086019](https://github.com/technehub-labs/dea-catalog-value-streams/actions/runs/51481086019): passed.
+- `cr024-metrics-consumer` run [51481086181](https://github.com/technehub-labs/dea-catalog-value-streams/actions/runs/51481086181): `metrics-reference-qualification` passed.
+
+The retained main-branch qualification artifact reports 41 references, zero errors, zero warnings and zero findings. All 41 historical and current resolutions are `admitted`; both revisions equal `998808e4f2e614a28c907c88c383abc40e226476`; `pin_drift` and `revalidation_required` are false and `rooted_identity_preserved` is true for every reference. This completes the CR-VS-15 acceptance criteria on `main`.
