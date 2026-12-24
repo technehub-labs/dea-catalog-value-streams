@@ -3,10 +3,11 @@ type: ValueStream
 name: Contract to Renewal
 definition: The end-to-end post-sale relationship stream from contract execution through service of the
   relationship to the renewal decision.
-version: 1.3.0
+version: 1.4.0
 metamodel_pin: 1.0.0
 lifecycle_status: active
 outcome: A continuous, explicitly settled customer relationship.
+customer_ref: actors:actor-customer-dsay5c
 entry_criterion: A contract is executed with a customer.
 exit_criterion: The renewal decision is settled (renewed, renegotiated, or closed out).
 aggregated_capability_refs:
@@ -40,6 +41,9 @@ provenance:
   - stage: active
     date: '2026-10-28'
     actor: Emmanuel A. Otchere, CR-VS-11 applicability backfill (cross-industry, generic)
+  - stage: active
+    date: '2026-12-24'
+    actor: Emmanuel A. Otchere, CR-VS-09 served-party backfill
 value_stream_category: operational
 scope:
   includes:
