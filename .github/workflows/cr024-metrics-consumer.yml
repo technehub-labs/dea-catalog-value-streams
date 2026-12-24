@@ -60,6 +60,9 @@ jobs:
       - name: Prepare exact historical and current Metrics snapshots
         run: python governance/registers/prepare_catalog_snapshots.py --pins .cr024/consumer-pins.yaml
 
+      - name: Exercise positive and negative CR-024 contract cases
+        run: python scripts/test_cr024_metrics_contract.py
+
       - name: Run central CR-024 validator
         run: |
           mkdir -p artifacts

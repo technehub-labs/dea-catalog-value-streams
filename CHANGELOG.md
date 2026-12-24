@@ -12,6 +12,7 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Require lifecycle `admitted` and role `information`; candidate metrics remain ineligible.
 - Extend the local referential-integrity checker to resolve the embedded target identifier while retaining legacy parsing for migration diagnostics.
 - Add a CI qualification job using the central CR-024 validator and exact snapshot preparation; assert the complete 41-reference set, zero findings, and immutable revision.
+- Add deterministic positive/negative tests for valid, malformed, candidate and unresolved references.
 - No metric identities, metric definitions, ValueStream identities, reverse references, or generated CATALOG projection are changed.
 
 

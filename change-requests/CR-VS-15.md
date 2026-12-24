@@ -95,7 +95,7 @@ Additional existing links outside the original CR-VS-08 first-order backfill are
 - Add a consumer pin manifest that declares the approved historical/current Metrics pair and the owner's record-selection contract.
 - Run the central CR-024 snapshot preparer and offline validator from the pinned governance revision in CI.
 - Assert that the report contains exactly the 14 expected target identifiers, all resolved against the approved pin, with zero findings and no revalidation requirement.
-- Retain the existing local referential-integrity, full entity-schema and fixture checks.
+- Retain the existing local referential-integrity, full entity-schema and fixture checks. Add positive and negative contract tests for valid, malformed, candidate and unresolved references.
 
 ## 6. Acceptance criteria
 
