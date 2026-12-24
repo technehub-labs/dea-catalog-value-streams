@@ -12,7 +12,7 @@
 
 Convert the existing Value Streams metric links from bare `metric_ref` identifiers into governed, embedded CR-024 `catalog_ref` blocks, and qualify those links against the owner-approved immutable Performance Metrics snapshot.
 
-The 41 existing entity identifiers are preserved exactly. This is a reference-contract adoption, not a new metric-authoring or identifier-migration exercise.
+All 41 existing reference instances are preserved exactly; they comprise 35 distinct metric identifiers reused across 32 ValueStream records. This is a reference-contract adoption, not a new metric-authoring or identifier-migration exercise.
 
 ## 2. Consumer reference contract
 
@@ -101,11 +101,11 @@ Additional existing links outside the original CR-VS-08 first-order backfill are
 
 1. All 111 ValueStream records and the schema fixture pass JSON Schema validation.
 2. Exactly 41 `catalog_ref` blocks are found by the central CR-024 validator.
-3. The target set equals the 14 identifiers listed in section 4; no duplicates or unexpected targets.
-4. All 14 targets resolve in the pinned Metrics snapshot with authoritative lifecycle `admitted`.
+3. The source-artifact/target-pair set equals the 41 links listed in section 4; no duplicate pairs or unexpected targets.
+4. All 41 reference instances resolve in the pinned Metrics snapshot with authoritative lifecycle `admitted`.
 5. Historical and current snapshots both resolve to the exact approved SHA; no pin drift.
 6. The central report contains zero errors, warnings or findings.
 7. The local referential-integrity checker passes with the vendored Metrics ID set.
-8. No metric identity, definition, ValueStream identity, reverse reference, or generated `CATALOG.yaml` projection is changed.
+8. No metric identity, definition, ValueStream identity or reverse reference is changed. The generated `CATALOG.yaml` projection is refreshed only for the 32 affected `last_modified` dates and the open change-request count.
 
 A successful scan of zero references is not acceptance evidence. The qualification gate requires the complete 41-reference set.
