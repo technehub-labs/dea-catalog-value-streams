@@ -1,0 +1,88 @@
+# CR-VS-15 — CR-024 Performance Metrics consumer adoption
+
+| Field | Value |
+|---|---|
+| Status | Proposed |
+| Target repository | `technehub-labs/dea-catalog-value-streams` |
+| Author | Emmanuel A. Otchere |
+| Date | 2026-12-24 |
+| Depends on | CR-VS-08 (14 existing legacy metric references); central CR-024 Performance Metrics owner approval |
+
+## 1. Purpose
+
+Convert the existing Value Streams metric links from bare `metric_ref` identifiers into governed, embedded CR-024 `catalog_ref` blocks, and qualify those links against the owner-approved immutable Performance Metrics snapshot.
+
+The 14 existing entity identifiers are preserved exactly. This is a reference-contract adoption, not a new metric-authoring or identifier-migration exercise.
+
+## 2. Consumer reference contract
+
+Each linked metric carries exactly the five fields required by the central CR-024 validator:
+
+```yaml
+catalog_ref:
+  catalog: urn:opendea:catalog:metrics
+  pinned_version: snapshot-2026-12-23
+  entity_id: dea:metric-perfect-order-rate
+  lifecycle_status: admitted
+  role: information
+```
+
+Normative constraints:
+
+- `catalog` is `urn:opendea:catalog:metrics`.
+- `pinned_version` is the owner-approved governance label `snapshot-2026-12-23`; it is not a published release or semantic version.
+- `entity_id` retains the existing `dea:metric-*` identifier without rewriting it.
+- `lifecycle_status` is `admitted`; `candidate` is not eligible for new production references.
+- `role` is `information`, identifying the referenced Performance Metric as the information specification used to measure the Value Stream.
+- The reference is one-way and embedded in the ValueStream-owned metric entry. No reverse reference, target-side adoption assertion, or catalogue hard link is created.
+
+## 3. Immutable source pin
+
+Both historical and current comparison views use the approved bootstrap baseline:
+
+| View | Label | Commit |
+|---|---|---|
+| Pinned | `snapshot-2026-12-23` | `998808e4f2e614a28c907c88c383abc40e226476` |
+| Current | `snapshot-2026-12-23` | `998808e4f2e614a28c907c88c383abc40e226476` |
+
+The source declaration is `CATALOG.yaml → catalog.entities`; the index is a generated projection and the individual sharded metric records remain authoritative. The central validator prepares exact Git checkouts and verifies each checkout HEAD against the declared SHA before resolving references.
+
+## 4. Backfill population
+
+The 14 existing links are migrated in place:
+
+- Order to Cash: `dea:metric-perfect-order-rate`, `dea:metric-days-sales-outstanding`
+- Procure to Pay: `dea:metric-invoice-processing-cycle-time`, `dea:metric-first-time-match-rate`
+- Issue to Resolve: `dea:metric-first-contact-resolution`
+- Plan to Deliver: `dea:metric-on-time-delivery-rate`
+- Hire to Retire: `dea:metric-time-to-hire`, `dea:metric-voluntary-turnover-rate`
+- Plan to Forecast: `dea:metric-cash-forecast-accuracy`
+- Record to Report: `dea:metric-financial-close-cycle-time`, `dea:metric-financial-restatement-count`
+- Contract to Renewal: `dea:metric-net-revenue-retention`
+- Return to Credit: `dea:metric-return-rate`
+- Acquire to Retire: `dea:metric-asset-utilization-rate`
+
+Unlinked metrics without a catalogued counterpart remain unlinked. No relationship is manufactured to fill those gaps.
+
+## 5. Implementation
+
+- Replace `metrics[].metric_ref` with the five-key `metrics[].catalog_ref` object in the 10 affected authoritative ValueStream records.
+- Update the entity JSON Schema and its fixture to enforce the exact catalog, pin label, legacy identifier pattern, admitted lifecycle and information role.
+- Extend the local referential-integrity checker to extract the embedded `catalog_ref.entity_id` while retaining legacy parsing for migration diagnostics.
+- Add a consumer pin manifest that declares the approved historical/current Metrics pair and the owner's record-selection contract.
+- Run the central CR-024 snapshot preparer and offline validator from the pinned governance revision in CI.
+- Assert that the report contains exactly the 14 expected target identifiers, all resolved against the approved pin, with zero findings and no revalidation requirement.
+- Retain the existing local referential-integrity, full entity-schema and fixture checks.
+
+## 6. Acceptance criteria
+
+1. All 111 ValueStream records and the schema fixture pass JSON Schema validation.
+2. Exactly 14 `catalog_ref` blocks are found by the central CR-024 validator.
+3. The target set equals the 14 identifiers listed in section 4; no duplicates or unexpected targets.
+4. All 14 targets resolve in the pinned Metrics snapshot with authoritative lifecycle `admitted`.
+5. Historical and current snapshots both resolve to the exact approved SHA; no pin drift.
+6. The central report contains zero errors, warnings or findings.
+7. The local referential-integrity checker passes with the vendored Metrics ID set.
+8. No metric identity, definition, ValueStream identity, reverse reference, or generated `CATALOG.yaml` projection is changed.
+
+A successful scan of zero references is not acceptance evidence. The qualification gate requires the complete 14-reference set.
