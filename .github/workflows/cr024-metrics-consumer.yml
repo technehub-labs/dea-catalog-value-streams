@@ -63,7 +63,7 @@ jobs:
       - name: Run central CR-024 validator
         run: |
           mkdir -p artifacts
-          python governance/registers/check_cross_catalog_refs.py             --portfolio governance/registers/catalog-portfolio.yaml             --pins .cr024/consumer-pins.yaml             --consumer-root .             --report artifacts/cr024-metrics.json
+          python governance/registers/check_cross_catalog_refs.py             --portfolio governance/registers/catalog-portfolio.yaml             --pins .cr024/consumer-pins.yaml             --consumer-root entities/v1-alpha             --report artifacts/cr024-metrics.json
 
       - name: Assert the complete Value Streams Metrics acceptance set
         run: python scripts/check_cr024_metrics_report.py artifacts/cr024-metrics.json

@@ -20,6 +20,4 @@ catalogs:
 source_scan:
   extensions: [".yaml", ".yml"]
   exclude_paths: []
-  exclude_globs:
-    - ".cr024/**"
-    - "governance/**"
+  exclude_globs: []
