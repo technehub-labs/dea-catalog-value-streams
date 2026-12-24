@@ -32,7 +32,7 @@ def run_validator(entity_id: str, lifecycle: str = "admitted") -> tuple[int, dic
     with tempfile.TemporaryDirectory(prefix="cr024-consumer-") as tmp:
         root = Path(tmp)
         record = {
-            "id": "value-streams:value-stream-cr024-fixture-vs0001",
+            "id": "value-streams:value-stream-fixture-example-fxtrx2",
             "metrics": [{"name": "Fixture metric", "definition": "Fixture", "catalog_ref": block(entity_id, lifecycle)}],
         }
         (root / "consumer.yaml").write_text(yaml.safe_dump(record, sort_keys=False), encoding="utf-8")
@@ -48,7 +48,7 @@ def run_validator(entity_id: str, lifecycle: str = "admitted") -> tuple[int, dic
 def main() -> int:
     validator = jsonschema.Draft7Validator(SCHEMA)
     valid_record = {
-        "id": "value-streams:value-stream-cr024-fixture-vs0001",
+        "id": "value-streams:value-stream-fixture-example-fxtrx2",
         "metrics": [{"name": "Fixture metric", "definition": "Fixture",
                      "catalog_ref": block("dea:metric-perfect-order-rate")}],
     }
