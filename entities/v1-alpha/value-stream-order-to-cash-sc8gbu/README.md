@@ -53,6 +53,8 @@ evidence_sources:
 
 **Outcome:** Customer receives the fulfilled order and the enterprise recognizes payment against it.
 
+**Served party:** [`actors:actor-customer-dsay5c`](https://github.com/technehub-labs/dea-catalog-actors)
+
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-order-to-cash-sc8gbu.yaml`](./value-streams-value-stream-order-to-cash-sc8gbu.yaml). The front matter above is YAML-extractable metadata.
 
 ## Stage flow
