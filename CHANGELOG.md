@@ -5,7 +5,7 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### CR-VS-09 — served-party reference backfill (served-party tranche)
+### CR-VS-09 — served-party reference backfill (executed and qualified)
 
 - Populate `customer_ref` on the ten generic streams identified by Actors issue #9 using six admitted, active Actor archetypes; preserve ValueStream IDs and directories and bump records from 1.3.0 to 1.4.0.
 - Vendor the complete nine-ID canonical Actors snapshot at source commit `ac474595ff12eb742ff00e89ea7b6867e2c97677`; activate it as the offline fallback for the `actors:` namespace in referential-integrity validation.
@@ -330,3 +330,11 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   filed as dea-metaframework issue #51).
 - `catalog-conformance` workflow added: freshness gate + index schema
   validation (fetch-depth 0, head-SHA checkout).
+
+
+### CR-VS-09 — post-merge qualification on main
+
+- PR #25 merged at `68696b7e934a200222915db688bb31e70d6e2074`; this is the verified `main` HEAD.
+- All four post-merge checks passed on the merge commit: `validate-entries`, `catalog-conformance`, `validate-allocation`, and `metrics-reference-qualification`.
+- Exact acceptance passed: ten approved served-party mappings, complete nine-ID Actors snapshot, and no stream- or stage-level `actor_refs` populated by this tranche.
+- All ten affected records are version `1.4.0`; the served-party tranche is executed and qualified. Stage-actor mapping remains separately deferred pending admitted operating Actor records and stage participation evidence.
