@@ -13,7 +13,15 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Extend the local referential-integrity checker to resolve the embedded target identifier while retaining legacy parsing for migration diagnostics.
 - Add a CI qualification job using the central CR-024 validator and exact snapshot preparation; assert the complete 41-reference set, zero findings, and immutable revision.
 - Add deterministic positive/negative tests for valid, malformed, candidate and unresolved references.
-- No metric identities, metric definitions, ValueStream identities, reverse references, or generated CATALOG projection are changed.
+- No metric identities, metric definitions, ValueStream identities, or reverse references are changed. The generated `CATALOG.yaml` projection is refreshed for the 32 affected `last_modified` dates and the open change-request count.
+
+
+### CR-VS-15 — post-merge verification on `main`
+
+- PR #23 merged at `3a82f6c9c486163786aa62d160b08a3b492cb873`.
+- All four merge-commit workflows passed: `validate-allocation` (run 51481086572), `validate-entries` (51481086106), `catalog-conformance` (51481086019), and `cr024-metrics-consumer` (51481086181).
+- The retained main-branch CR-024 artifact confirms 41 references, zero errors/warnings/findings, all targets admitted, pinned/current revision `998808e4f2e614a28c907c88c383abc40e226476`, no pin drift, no revalidation requirement, and preserved rooted identity for every reference.
+- CR-VS-15 acceptance criteria are satisfied on `main`; the CR record and index are reconciled to the merged and qualified state.
 
 
 ### CR-VS-14 extension — mermaid stage-flow fixes and enhancements
