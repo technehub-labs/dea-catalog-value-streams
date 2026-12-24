@@ -48,6 +48,8 @@ evidence_sources:
 
 **Outcome:** Assets productively used across their lifecycle and cleanly retired.
 
+**Served party:** [`actors:actor-internal-asset-custodian-z7xx8v`](https://github.com/technehub-labs/dea-catalog-actors)
+
 **Machine-readable:** this page is generated from — and must stay in sync with — the authoritative record [`value-streams-value-stream-acquire-to-retire-g5x89g.yaml`](./value-streams-value-stream-acquire-to-retire-g5x89g.yaml). The front matter above is YAML-extractable metadata.
 
 ## Stage flow
