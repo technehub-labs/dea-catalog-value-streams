@@ -67,7 +67,12 @@ aggregated_capability_refs:
 metrics:
 - name: Customs clearance cycle time
   definition: Elapsed time from filing to release.
-  metric_ref: dea:metric-customs-clearance-cycle-time
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-customs-clearance-cycle-time
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Release and Settle
 evidence:
   sources:

@@ -85,11 +85,21 @@ upstream_refs:
 metrics:
 - name: Claims leakage rate
   definition: Payment error and leakage as a share of claims cost.
-  metric_ref: dea:metric-claims-leakage-rate
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-claims-leakage-rate
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Pay and Close
 - name: Claims frequency rate
   definition: Claims per exposure unit.
-  metric_ref: dea:metric-claims-frequency-rate
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-claims-frequency-rate
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Register Loss
 evidence:
   sources:

@@ -86,11 +86,21 @@ downstream_refs:
 metrics:
 - name: Lead time for changes
   definition: Elapsed time from commit to production.
-  metric_ref: dea:metric-lead-time-for-changes
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-lead-time-for-changes
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Deploy
 - name: Release frequency
   definition: Production releases per period.
-  metric_ref: dea:metric-release-frequency
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-release-frequency
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Deploy
 evidence:
   sources:

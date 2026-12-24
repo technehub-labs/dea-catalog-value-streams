@@ -80,7 +80,12 @@ aggregated_capability_refs:
 metrics:
 - name: Guest satisfaction score
   definition: Mean guest satisfaction per period.
-  metric_ref: dea:metric-customer-satisfaction-score
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-customer-satisfaction-score
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Verify
 evidence:
   sources:

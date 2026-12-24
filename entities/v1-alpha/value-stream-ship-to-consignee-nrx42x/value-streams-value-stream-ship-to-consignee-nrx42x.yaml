@@ -78,7 +78,12 @@ upstream_refs:
 metrics:
 - name: On-time delivery rate (freight)
   definition: Share of freight delivered within the promised window.
-  metric_ref: dea:metric-on-time-delivery-rate
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: snapshot-2026-12-23
+    entity_id: dea:metric-on-time-delivery-rate
+    lifecycle_status: admitted
+    role: information
   applies_to_stage: Deliver
 evidence:
   sources:
