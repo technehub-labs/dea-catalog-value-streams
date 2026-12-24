@@ -41,6 +41,7 @@ ENT = REPO / "entities" / "v1-alpha"
 
 CAP_REPO = "https://github.com/technehub-labs/dea-catalog-business-capabilities"
 BP_REPO = "https://github.com/technehub-labs/dea-catalog-business-processes"
+ACT_REPO = "https://github.com/technehub-labs/dea-catalog-actors"
 MET_REPO = "https://github.com/technehub-labs/dea-catalog-metrics"
 
 
@@ -185,6 +186,9 @@ def render(rec: dict, register: dict) -> str:
     L.append("")
     L.append(f"**Outcome:** {rec['outcome']}")
     L.append("")
+    if rec.get("customer_ref"):
+        L.append(f"**Served party:** [`{rec['customer_ref']}`]({ACT_REPO})")
+        L.append("")
     L.append("**Machine-readable:** this page is generated from — and must stay in sync with — "
               f"the authoritative record [`{file_name}`](./{file_name}). "
               "The front matter above is YAML-extractable metadata.")
