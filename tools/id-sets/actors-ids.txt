@@ -1,0 +1,13 @@
+# Vendored id snapshot: dea-catalog-actors (entities/v1-alpha).
+# Complete canonical Actor id set (9 records), not only the six served-party archetypes.
+# Source main commit: ac474595ff12eb742ff00e89ea7b6867e2c97677
+# Last refreshed: 2026-12-24
+actors:actor-architect-example-rwpe9z
+actors:actor-architecture-ci-pipeline-cz8zmp
+actors:actor-conformance-review-agent-svhhwu
+actors:actor-customer-dsay5c
+actors:actor-employee-mxc2nv
+actors:actor-governance-stakeholder-yxf6cd
+actors:actor-internal-asset-custodian-z7xx8v
+actors:actor-market-segment-qzpgu2
+actors:actor-supplier-w3p9p8
